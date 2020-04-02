@@ -33,7 +33,7 @@ Template: cq-<instance-type>-p<port-number>.jar
 cq-author-p4502.jar - author on port 4502
 cq-publish-p4503.jar - publish on port 4503
 ```
-### Starting and Stopping
+## Starting and Stopping
 Instance can be stopped with GUI or using scripts available in unpacked AEM content under:
 
 `/crx-quickstart/bin/` 
@@ -41,6 +41,45 @@ Instance can be stopped with GUI or using scripts available in unpacked AEM cont
 with scripts to `start` and `stop` the instance. There is also a script `status` that reports the status of the instance and a `quickstart` script to configure start information. All scripts available in two versions for shell and Windows.
 
 Start script supports a list of environment variables like `CQ_PORT`, `CQ_RUNMODE`,  `CQ_JARFILE` (and more) that can be used to customize AEM insance, for more details see [Command Line Start and Stop Adobe Documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/deploying/command-line-start-and-stop.html)
+
+## Run Modes
+Run modes allow you to tune your AEM instance for a specific purpose; for example author or publish, test, development, intranet or others. Run modes allows to: 
+* Define collections of configurations to be applied for particular run mode
+* Define additional bundles to be installed for particular mode
+
+### Fixed run modes
+Can be set when AEM is installed (started for the first time) and **can not change later on**. There are 4 fixed run modes `author`/`publish` and `samplecontent`/`nosamplecontent` (only one from each pair can be used at the same time).
+
+Production installations should use `nosamplecontent` run mode. 
+
+### Customized Run Modes
+Can be selected at each startup. Custom run modes can represent the instance type for example dev, integration, staging and can be define as required. 
+
+### Defining additional bundles to be installed and OSGI configs to be used for a run mode
+Additional bundles that should be installed for a particular run mode can also be specified. For these definitions, install folders (`nt:folder`) are used to hold the bundles. Again the run mode is indicated by a prefix:
+`install.author`
+`install.publish`
+
+Applying desired configuration per run mode can be done by creating a folder with a run mode suffix on the folder name, for example `config.author`, `config.prod`
+
+### Starting AEM with specific run mode
+Methods to configure run modes (with the order of resolution):
+1. sling.properties
+2. `-r` command line param, for example `java -jar cq-56-p4545.jar -r dev`
+3. system properties
+4. Filename detection (only for author/publish run modes set in the AEM jar file name)
+
+Sling 
+These folders are of type nt:folder and should contain the appropriate bundle.
+
+
+
+
+
+
+
+
+
 
 
 Useful links:
