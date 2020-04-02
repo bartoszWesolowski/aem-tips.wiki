@@ -69,9 +69,6 @@ Methods to configure run modes (with the order of resolution):
 3. system properties
 4. Filename detection (only for author/publish run modes set in the AEM jar file name)
 
-Sling 
-These folders are of type nt:folder and should contain the appropriate bundle.
-
 
 
 
