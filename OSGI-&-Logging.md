@@ -99,9 +99,13 @@ Apache Felix OSGi Management Console:  `../crx/org/apache/felix/webconsole/inter
 CRX Sling Client Repository `../com/day/crx/sling/client/impl/CRXSlingClientRepository/<pid-nr>.config`
 
 # Logging
+## Global logging
 
-
+## Loggers and Writers for Individual Services
+AEM allows to configure separate log file for an individual service. This allows to set loggin in individual file, with specific log level, rotation options and message format. Can be helpful for debugging if a different log level is needed for given service. 
+ 
 # Adobe documentation
 * [Configuring OSGi](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configuring-osgi.html)
+* [Configuring logging](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configure-logging.html)
 
 
