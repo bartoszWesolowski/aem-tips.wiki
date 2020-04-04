@@ -13,7 +13,7 @@ Configuration of OSGi services can be done with:
 * saved config will be applied right away, no restart required
 * updates saved in repository as config file under `/apps`, Persistent Identity (**PID**) will be used as file name
 
- ## Configuration with configuration files
+ ## Configuration files
 * `.config` files saved in repository under `/apps`
 * [config file format](https://sling.apache.org/documentation/development/slingstart.html#default-configuration-format) is not human friendly so it's recommended to use web console to edit those files
 * can be saved in content package and applied to other instance
@@ -27,5 +27,26 @@ resource.resolver.vanitypath.blacklist=["/content/usergenerated"]
 resource.resolver.vanity.precedence=B"false"
 resource.resolver.vanitypath.maxEntries=I"-1"
 ```
+## Configuration in the Repository
+* nodes with `sling:OsgiConfig` primary types 
+* changing the node property will update the OSGI config (as if the changes were made with web console), this also applies when config file is copied from libs to apps
+* can be applied per run mode
+* config files **must be** a child of the `nt:folder` with name starting with `config`, for example `config`, `config.author`, `config.author.int`, `config.publish.prod`
+
+### Creating config file
+1. Get PID of the service to configure
+2. Decide on which run modes config should be applied and create directory `config.<run-mode>` with type `nt:folder`
+3. Create node of type `sling:OsgiConfig` and name equal to service PID
+4. For each param create a property of the node, name of the parameter can be copied from web console, select correct type and put the desired value
+5. Save all changes. Changes are applied as soon as the node is updated by restarting the service (as with changes made in the Web console).
+
+**Factory configuration**
+
+When making a Factory Configuration append `-<identifier>` to the name. As in: `org.apache.sling.commons.log.LogManager.factory.config-<identifier>` Where `<identifier>` is replaced by free text that you (**must**) enter to identify the instance (you cannot omit this information); for example:
+
+* `org.apache.sling.commons.log.LogManager.factory.config-custom-for-project`
 
 # Logging
+
+
+
