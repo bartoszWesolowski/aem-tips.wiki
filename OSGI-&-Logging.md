@@ -46,6 +46,22 @@ When making a Factory Configuration append `-<identifier>` to the name. As in: `
 
 * `org.apache.sling.commons.log.LogManager.factory.config-custom-for-project`
 
+
+## Resolution order on startup
+1. Repository nodes under `/apps/*/config...` .either with type `sling:OsgiConfig` or property files.
+2. Repository nodes with type `sling:OsgiConfig` under `/libs/*/config... .` (out-of-the-box definitions).
+3. Any `.config` files from `<*cq-installation-dir*>/crx-quickstart/launchpad/config/...` on the local file system.
+
+This means that a generic configuration in /libs can be masked by a project specific configuration in /apps.
+
+## Resolution Order at Runtime
+Configuration changes made while the system is running trigger a reload with the modified configuration.
+
+Then the following order of precedence applies:
+1. Modifying a configuration in the Web console will take immediate effect as it takes precedence at runtime.
+2. Modifying a configuration in `/apps` will take immediate effect.
+3. Modifying a configuration in `/libs` will take immediate effect, **unless** it is masked by a configuration in `/apps` 
+
 # Logging
 
 
