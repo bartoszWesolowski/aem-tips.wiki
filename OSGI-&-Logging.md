@@ -62,7 +62,46 @@ Then the following order of precedence applies:
 2. Modifying a configuration in `/apps` will take immediate effect.
 3. Modifying a configuration in `/libs` will take immediate effect, **unless** it is masked by a configuration in `/apps` 
 
+## Resolution of multiple Run Modes
+For run mode specific configurations, multiple run modes can be combined. For example, you can create configuration folders in the following style: `/apps/*/config.<runmode1>.<runmode2>/`. Configurations in such folders will be applied if **all run modes** match a run mode defined at startup.
+
+**Example 1**
+Instance started with run modes: author,dev,osgitest
+Configuration under following directories will be applied: 
+* `/apps/*/config.osgitest` 
+* `/apps/*/config.author.dev/` 
+* `/apps/*/config.author.osgitest.dev`
+
+Configuration under following directories **will not** be applied: 
+* `/apps/*/config.author.other/` 
+* `/config/author.dev.osgitest.noldap/` - more run modes that the instance has
+
+**Multiple configuration example**
+
+If multiple configurations for the same PID are applicable, the configuration with the **highest number of matching run modes** is applied.
+
+For example, if an instance was started with the run modes `author,dev,emea` , and both `/apps/*/config.author/` and `/apps/*/config.emea.author/` define a configuration for `com.day.cq.wcm.core.impl.VersionManagerImpl`, the configuration in `/apps/*/config.emea.author/` will be applied.
+
+
+This rule's granularity is at a PID level. You cannot define some properties for the same PID in `/apps/*/config.author/` and more specific ones in `/apps/*/config.emea.author/` for the same PID. The configuration with the highest number of matching run modes will be effective for the entier PID.
+
+## Configuration Persistence
+Changes done with Web console are (usually) saved in the repository at `/apps/<some-directory>`, by default under `/apps/system/config`. If config changed was initially saved in different location for example `/libs/foo/config/someconfig` than the updated config will be saved under `/apps/foo/config/someconfig`
+
+Settings that are changed by `admin` are saved in `*.config` files under: **/crx-quickstart/launchpad/config**
+* This is the private data area of the OSGi configuration admin and holds all configuration details specified by **admin**, regardless how they entered the system.
+* This is an implementation detail and you **must never edit this directory directly**
+*It is useful to know the location of these configuration files so that copies can be taken for backup and/or multiple installation:
+
+Apache Felix OSGi Management Console:  `../crx/org/apache/felix/webconsole/internal/servlet/OsgiManager.config`
+
+
+CRX Sling Client Repository `../com/day/crx/sling/client/impl/CRXSlingClientRepository/<pid-nr>.config`
+
 # Logging
 
+
+# Adobe documentation
+* [Configuring OSGi](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configuring-osgi.html)
 
 
