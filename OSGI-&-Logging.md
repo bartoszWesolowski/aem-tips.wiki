@@ -98,6 +98,11 @@ Apache Felix OSGi Management Console:  `../crx/org/apache/felix/webconsole/inter
 
 CRX Sling Client Repository `../com/day/crx/sling/client/impl/CRXSlingClientRepository/<pid-nr>.config`
 
+## File install provider
+By default directory **crx-quickstart/install** is watched for files. This folder does not exist, but simply can be created at runtime.
+If a bundle, configuration or content package is put into this directory, it is automatically picked up and installed. If it's removed, it gets uninstalled. It is another way to put bundles, content packages or configurations to the repository. This might be useful in development or when the web console is not available. 
+
+
 # Logging
 ## Global logging
 
