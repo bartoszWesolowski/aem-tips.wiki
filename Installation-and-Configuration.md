@@ -46,7 +46,7 @@ Start script supports a list of environment variables like `CQ_PORT`, `CQ_RUNMOD
 Run modes allow you to tune your AEM instance for a specific purpose; for example author or publish, test, development, intranet or others. Run modes allows to: 
 * Define collections of configurations to be applied for particular run mode
 * Define additional bundles to be installed for particular mode
-
+* Instance run modes can be checked under `/system/console/status-slingsettings`
 ### Fixed run modes
 Can be set when AEM is installed (started for the first time) and **can not change later on**. There are 4 fixed run modes `author`/`publish` and `samplecontent`/`nosamplecontent` (only one from each pair can be used at the same time).
 
