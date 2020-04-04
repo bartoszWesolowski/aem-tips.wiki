@@ -69,9 +69,22 @@ Methods to configure run modes (with the order of resolution):
 3. system properties
 4. Filename detection (only for author/publish run modes set in the AEM jar file name)
 
+### Change location of temp directory
+The default location of the temporary folder of the java machine is /tmp . AEM uses this folder too, for example when building packages.
 
+If you want to change the location of the temporary folder (for example, if you need a directory with more free space) then define a `<new-tmp-path>` by adding the JVM parameter: `-Djava.io.tmpdir="/<new-tmp-path>"` to either:
+* the server startup command line
+* the CQ_JVM_OPTS environment parameter in the serverctl or start script
 
+### Command line options for the Quickstart jar
 
+* `-help`
+* `-p`, `-port`, `-quickstart.server.port` - sets the port
+* `-gui` - Show GUI if running on a terminal  
+* `-v (-verbose)` - Do not redirect stdout/stderr to files and do not close stdin
+* `-r` - to specify run modes
+
+For all options see _Further options available from the Quickstart file_ section in [Adobe documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/deploying/custom-standalone-install.html)
 
 
 
@@ -80,4 +93,4 @@ Methods to configure run modes (with the order of resolution):
 
 
 Useful links:
-* [Adobe documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/introduction/technical-requirements.html)
+* [Technical requirements Adobe documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/introduction/technical-requirements.html)
