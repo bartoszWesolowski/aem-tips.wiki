@@ -58,5 +58,12 @@ and then renders the requested resource
 
 ** Sling script resolution diagram **
  ![Sling script resolution](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/sling-script-resoutlion.png)
+
+** Examples ** 
+
+
+AEM supports many scripting languages. Full list of supported script engines can be found under `/system/console/slingscripting`
+
 # Documentation
 * [Sling URL decomposition](https://sling.apache.org/documentation/the-sling-engine/url-decomposition.html)
+* [AEM core contepts Adobe Documentation](https://docs.adobe.com/content/help/en/experience-manager-64/developing/introduction/the-basics.html)
