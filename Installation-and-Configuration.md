@@ -1,5 +1,3 @@
-Useful links:
-* [Adobe documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/home.html)
 # Installing AEM
 ## Technical requirements
 Prerequisites:
@@ -89,9 +87,6 @@ For all options see _Further options available from the Quickstart file_ section
 
 
 
-
-
-
-
-Useful links:
+## Adobe documentation
 * [Technical requirements Adobe documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/introduction/technical-requirements.html)
+* [Deploying User Guide](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/home.html)
