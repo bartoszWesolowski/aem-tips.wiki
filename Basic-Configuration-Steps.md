@@ -26,7 +26,10 @@ Service has many settings that allows to customize the mechanism of version clea
 **Purge Versions Tool**
 The Purge Versions tool is intended for purging the versions of a node or a hierarchy of nodes in your repository. Its primary purpose is to help you reduce the size of your repository by removing old versions of your nodes.
 * Available in the Tools console under Versioning or directly at: `/etc/versioning/purge.html`
-
+![Purging Tool test execution](https://raw.githubusercontent.com/bartoszWesolowski/aem-base/master/wiki/images/version-purging-tool.png)
 
 ## Single sign on
 Single Sign On (SSO) allows a user to access multiple systems after providing authentication credentials (such as a user name and password) once. A separate system (known as the trusted authenticator) performs the authentication and provides Experience Manager with the user credentials. Experience Manager checks and enforces the access permissions for the user (i.e. determines which resources the user is allowed to access).
+
+## Related Adobe documentation
+* [Version Purging](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/monitoring-and-maintaining.html#purgeversionstool)
