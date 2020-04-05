@@ -88,5 +88,5 @@ For all options see _Further options available from the Quickstart file_ section
 
 
 ## Adobe documentation
-* [Technical requirements Adobe documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/introduction/technical-requirements.html)
+* [Technical requirements](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/introduction/technical-requirements.html)
 * [Deploying User Guide](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/home.html)
