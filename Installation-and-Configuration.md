@@ -83,6 +83,7 @@ If you want to change the location of the temporary folder (for example, if you 
 * `-gui` - Show GUI if running on a terminal  
 * `-v (-verbose)` - Do not redirect stdout/stderr to files and do not close stdin
 * `-r` - to specify run modes
+* `-unpack` - just unpacks the jar and does not start the instance
 
 For all options see _Further options available from the Quickstart file_ section in [Adobe documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/deploying/custom-standalone-install.html)
 
