@@ -85,7 +85,7 @@ If you want to change the location of the temporary folder (for example, if you 
 
 For all options see _Further options available from the Quickstart file_ section in [Adobe documentation](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/deploying/custom-standalone-install.html)
 
-
+**Note that parameters passed as command line argument takes precedence over run mode and port that can be set up in the file name. Running `java -jar -Xmx1024M cq-author-p4502.jar -r publish -p 4503` will run publish on 4053 port**
 
 ## Adobe documentation
 * [Technical requirements](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/introduction/technical-requirements.html)
