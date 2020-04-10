@@ -48,6 +48,27 @@ This command will generate the following project structure:
         |--- .gitignore
 ```
 
+* core - java bundle with OSGi services, component related code
+* ui.apps - `/apps`, `/etc` with components definitions, client libs, configs
+* ui.content - sample/demo content
+* ui.tests - Junit tests that are executed server side (not for production env)
+* ui.launcher - contains glue code that deploys the ui.tests bundle (and dependent bundles) to the server and triggers the remote JUnit execution
+* ui.frontend.general : (optional) contains the artifacts required to use the general Webpack-based front-end build module.
+* ui.frontend.react : (optional) contains the artifacts required when using the archetype to create a SPA projects based on React.
+* ui.frontend.angular : (optional) contains the artifacts required when using the archetype to create a SPA projects based on Angular.
+
+## Building and deploying
+To build and deploy project use `mvn install` command with one of the following profiles (the default instance that the code will be deployed to is author instance running on localhost:4502).
+* `autoInstallBundle` - Install core bundle with the maven-sling-plugin to the felix console
+* `autoInstallPackage` - installs `ui.content` and `ui.apps` with `content-package-maven-plugin`
+* `autoInstallPackagePublish` - same as autoInstallPackage but installs the package on the publish
+* `autoInstallSinglePackage` - Install the `all` content package on author
+* `autoInstallSinglePackagePublish` - Install the `all` content package on publish
+* `integrationTests`
+
+To change AEM instance port and host use `aem.port` and `aem.host` parameters, for example `mvn clean install -PautoInstallPackage -Daem.port=4503`
+
+
 # Documentation
 * [Project setup - Weekend site](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/project-setup.html)
 * [AEM Project Archetype](https://github.com/adobe/aem-project-archetype)
