@@ -11,6 +11,8 @@
    Development
     <ul>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Architecture">Architecture</a></li>
+      <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Setting-up-AEM-project">Project setup</a></li>
+
     </ul>
   </li>
 </ul>
