@@ -57,6 +57,8 @@ Profiles:
 * `autoInstallSinglePackagePublish` - Install the all content package to publish
 * `integrationTests` - Runs the provided integration tests on the AEM instance (only for the verify phase)
 
+### Maven plugins
+
 ## Documentation
 * [Project Set Up - Adobe Documentation](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/project-setup.html)
 * [Maven Archetype](https://github.com/adobe/aem-project-archetype)
