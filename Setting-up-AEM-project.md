@@ -54,4 +54,4 @@ To build project run `mvn clean install` in the root directory. To deploy the ap
 ## Documentation
 * [Project Set Up - Adobe Documentation](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/project-setup.html)
 * [Maven Archetype](https://github.com/adobe/aem-project-archetype)
-* [Maven Archetype Overview)(https://docs.adobe.com/content/help/en/experience-manager-core-components/using/developing/archetype/overview.html)
+* [Maven Archetype Overview](https://docs.adobe.com/content/help/en/experience-manager-core-components/using/developing/archetype/overview.html)
