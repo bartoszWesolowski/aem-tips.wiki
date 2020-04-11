@@ -49,7 +49,13 @@ Diagram explaining the project structure:
 
 ### Building the project
 To build project run `mvn clean install` in the root directory. To deploy the app to AEM instance (local by default) use on of the following profiles: 
-
+Profiles:
+* `autoInstallBundle` - Install core bundle with the maven-sling-plugin to the felix console
+* `autoInstallPackage` -  Install the ui.content and ui.apps content package with the content-package-maven-plugin to the package manager to default author instance on localhost, port 4502. Hostname and port can be changed with the aem.host and aem.port user defined properties.
+* `autoInstallPackagePublish`  Install the ui.content and ui.apps installed to publish
+* `autoInstallSinglePackage` - Install the all content package with the content-package-maven-plugin to the package manager to default author instance on localhost, port 4502.
+* `autoInstallSinglePackagePublish` - Install the all content package to publish
+* `integrationTests` - Runs the provided integration tests on the AEM instance (only for the verify phase)
 
 ## Documentation
 * [Project Set Up - Adobe Documentation](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/project-setup.html)
