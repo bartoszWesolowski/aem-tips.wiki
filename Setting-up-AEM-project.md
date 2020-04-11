@@ -36,14 +36,22 @@ This will generate a project structure similar to this:
 	|--- README.md
 	|--- .gitignore
 ```
-* `core` - Java bundle containing all core functionality like OSGi services, listeners or schedulers, as well as component-related Java code such as servlets or request filters.
+* `core` - Java bundle containing all core functionality like OSGi services, listeners or schedulers, as well as component-related Java code such as servlets or request filters. On build code stored here will be assembled into a bundle and copied to ui.apps
 * `ui.apps` - contains the `/apps` parts of the project, ie JS&CSS clientlibs, components, and OSGi configs
 * `ui.content` - contains structural content and configurations like editable templates, metadata schemas (/content, /conf)
 * `ui.tests` - Java bundle containing JUnit tests that are executed server-side. This bundle is not to be deployed onto production.
 * `ui.launcher` - contains glue code that deploys the ui.tests bundle (and dependent bundles) to the server and triggers the remote JUnit execution
-* `ui.frontend` - (optional) contains the artifacts required to use the Webpack-based front-end build module.
+* `ui.frontend` - (optional) contains the artifacts required to use the Webpack-based front-end build module. Build will process files here and generate a clientlibs that will be copied to `ui.apps` 
 * `all` - this is an empty Maven module that combines the above modules into a single package that can be deployed to an AEM environment.
 
+Diagram explaining the project structure:
+![Project structure diagram](https://docs.adobe.com/content/dam/help/experience-manager-learn.en/help/getting-started-wknd-tutorial-develop/assets/project-setup/project-pom-structure.png)
+
+### Building the project
+To build project run `mvn clean install` in the root directory. To deploy the app to AEM instance (local by default) use on of the following profiles: 
+
+
 ## Documentation
-* [Project set up - Adobe Documentation](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/project-setup.html)
-* [Maven archetype](https://github.com/adobe/aem-project-archetype)
+* [Project Set Up - Adobe Documentation](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/project-setup.html)
+* [Maven Archetype](https://github.com/adobe/aem-project-archetype)
+* [Maven Archetype Overview)(https://docs.adobe.com/content/help/en/experience-manager-core-components/using/developing/archetype/overview.html)
