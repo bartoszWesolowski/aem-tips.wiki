@@ -1,1 +1,22 @@
-# Pages and Editable Templates
+# Pages and Templates
+## Editable Templates
+* Tools > General > Templates
+Main areas:
+* `Structure` - defines components that are a part of the template. These will not be editable by content authors. Components in this mode might be locked (they can be edited on template only) or unlocked (can be edited on page based on template)
+* `Initial Content` - defines components that the template will start with, these can be edited and/or deleted by content authors
+* `Policies` - defines configurations on how components will behave and what options authors will have available. Policies can be reused in multiple places which minimize configuration duplication. 
+
+## Policies
+### Component policy on template
+Policy are similar to configurations. The advantage of component policy is that we can reuse policy on components that are placed on templates. To open component policy hit the _edit policy_ button  ![policy](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/component-policy-button.PNG)
+
+### Layout container policy
+Policy of a layout container contains a configuration that controls which components can be added to this layout (similar mechanism as design configuration in static templates). 
+## Template type
+
+
+## Structure mode
+* 
+## Layout mode
+# Documentation
+* [Editable Templates](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/pages-templates.html)
