@@ -6,17 +6,17 @@ Main areas:
 * `Initial Content` - defines components that the template will start with, these can be edited and/or deleted by content authors
 * `Policies` - defines configurations on how components will behave and what options authors will have available. Policies can be reused in multiple places which minimize configuration duplication. 
 
+**Enabling template**
+
+By default new templates will be in a `draft` state - this means that author can not use this template yet. After template if configured it has to be enabled to make it available for authors. To do that open templates view select template do enable, click on `...` button and then `enable`. 
+ 
 ## Policies
 ### Component policy on template
 Policy are similar to configurations. The advantage of component policy is that we can reuse policy on components that are placed on templates. To open component policy hit the _edit policy_ button  ![policy](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/component-policy-button.PNG)
 
 ### Layout container policy
 Policy of a layout container contains a configuration that controls which components can be added to this layout (similar mechanism as design configuration in static templates). 
-## Template type
 
 
-## Structure mode
-* 
-## Layout mode
 # Documentation
 * [Editable Templates](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/pages-templates.html)
