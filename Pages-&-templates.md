@@ -8,7 +8,7 @@ Main areas:
 
 **Enabling template**
 
-By default new templates will be in a `draft` state - this means that author can not use this template yet. After template if configured it has to be enabled to make it available for authors. To do that open templates view select template do enable, click on `...` button and then `enable`. 
+By default new templates will be in a `draft` state - this means that author can not use this template yet. After template it's configured it has to be enabled to make it available for authors. To do that open templates view select template do enable, click on `...` button and then `enable`. 
  
 ## Policies
 ### Component policy on template
