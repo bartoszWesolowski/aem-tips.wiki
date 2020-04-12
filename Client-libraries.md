@@ -41,6 +41,49 @@ Previously clientlibs were located under `/etc/clientlibs` (which is still suppo
 ## Overriding Libraries in /lib
 Client library folders located below `/apps` take precedence over same-named folders that are similarly located in `/libs` . For example, /apps/cq/ui/widgets takes precedence over /libs/cq/ui/widgets. **When these libraries belong to the same category, the library below /apps is used.**
 
+## Preprocessors
+AEM allows for pluggable preprocessors and ships with support for [YUI Compressor](https://github.com/yui/yuicompressor#yui-compressor---the-yahoo-javascript-and-css-compressor) for CSS and JavaScript and [Google Closure Compiler (GCC)](https://developers.google.com/closure/compiler/) for JavaScript with YUI set as AEM's default preprocessor.
+* can be configured in OSGI
+* can be used for minification
+* clientlib can define which processor to use
+
+To set up processor options client lib definition can be extended with `cssProcessor` and `jsProcessor` properties
+
+**Format**
+
+```
+config:= mode ":" processorName options*;
+mode:= "default" | "min";
+processorName := "none" | <name>;
+options := ";" option;
+option := name "=" value;
+```
+
+**YUI Compressor for CSS Minification and GCC for JS**
+```
+cssProcessor: ["default:none", "min:yui"]
+jsProcessor: ["default:none", "min:gcc;compilationLevel=advanced"]
+```
+**Typescript to Preprocess and Then GCC to Minify and Obfuscate**
+
+```
+jsProcessor: [
+   "default:typescript",
+   "min:typescript",
+   "min:gcc;obfuscate=true"
+]
+```
+
+**Additional GCC Options**
+```
+failOnWarning (defaults to "false")
+languageIn (defaults to "ECMASCRIPT5")
+languageOut (defaults to "ECMASCRIPT5")
+compilationLevel (defaults to "simple") (can be "whitespace", "simple", "advanced")
+```
+## OSGi config
+To configure preprocessors use **Adobe Granite HTML Library Manager** service (`	com.adobe.granite.ui.clientlibs.impl.HtmlLibraryManagerImpl`)
+![OSGi config](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/HTML-Library-Manager.PNG)
 # Documentation
 * [Using Client-Side Libraries](https://docs.adobe.com/content/help/en/experience-manager-65/developing/introduction/clientlibs.html)
 * [Client side libraries - WKND tutorial](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/client-side-libraries.html)
