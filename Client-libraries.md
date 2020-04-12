@@ -87,11 +87,28 @@ To configure preprocessors use **Adobe Granite HTML Library Manager** service (`
 
 ### Debbuging
 * append `debugClientLibs=true` parameter to the url - this will show names of the files that are being embedded 
-* http://localhost:4502/libs/granite/ui/content/dumplibs.test.html to debug what would be the output of client lib included in different way
+* `http://localhost:4502/libs/granite/ui/content/dumplibs.rebuild.html` to rebuild and clear cache of clientlibs
+* `http://localhost:4502/libs/granite/ui/content/dumplibs.test.html` to debug what would be the output of client lib included in different way
 ![Dumplibs test](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/dumplibs-test-html.PNG)
 * http://localhost:4502/libs/granite/ui/content/dumplibs.html to display a table that with information about all clientlibs
-* http://localhost:4502/libs/granite/ui/content/dumplibs.tree.html to display a tree of dependencies of clientlib
+* `http://localhost:4502/libs/granite/ui/content/dumplibs.tree.html` to display a tree of dependencies of clientlib
 ![Clientlibs dependency tree](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/libs-category-dependencies.PNG)
+
+## Include client Library on page
+### HTL
+### JSP
+```
+<%@taglib prefix="ui" uri="https://www.adobe.com/taglibs/granite/ui/1.0" %>
+<ui:includeClientLib categories="<%= categories %>" />
+```
+For example:
+```
+<ui:includeClientLib categories="cq.jquery"/>
+```
+Which will generate HTML code like:
+```
+<script type="text/javascript" src="/etc/clientlibs/foundation/jquery.js"></script>
+```
 # Documentation
 * [Using Client-Side Libraries](https://docs.adobe.com/content/help/en/experience-manager-65/developing/introduction/clientlibs.html)
 * [Client side libraries - WKND tutorial](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/client-side-libraries.html)
