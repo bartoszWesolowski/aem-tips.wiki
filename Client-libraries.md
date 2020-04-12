@@ -96,19 +96,46 @@ To configure preprocessors use **Adobe Granite HTML Library Manager** service (`
 
 ## Include client Library on page
 ### HTL
+To include client lib with a HTL use the template `data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html`
+```
+<html data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html">
+    <head>
+        <!-- HTML meta-data -->
+        <sly data-sly-call="${clientlib.css @ categories='myCategory'}"/>
+    </head>
+    <body>
+        <!-- page content -->
+        <sly data-sly-call="${clientlib.js @ categories='myCategory'}"/>
+    </body>
+</html>
+```
+
+To include both js and css code at once use
+```
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+     data-sly-call="${clientlib.all @ categories=['myCategory1', 'myCategory2']}"/>
+```
 ### JSP
 ```
 <%@taglib prefix="ui" uri="https://www.adobe.com/taglibs/granite/ui/1.0" %>
 <ui:includeClientLib categories="<%= categories %>" />
 ```
-For example:
+For example to include both jss and css for particular category:
 ```
-<ui:includeClientLib categories="cq.jquery"/>
+<ui:includeClientLib categories="apps.aem-learning"/>
 ```
-Which will generate HTML code like:
+Which will generate HTML code similar to:
 ```
-<script type="text/javascript" src="/etc/clientlibs/foundation/jquery.js"></script>
+<link rel="stylesheet" href=”/etc/clientlibs/aem-developer.css" type="text/css"></link>
+<script type="text/javascript" src="/etc/clientlibs/aem-developer.js"></script>
+```
+To include only js/css use:
+```
+<ui:includeClientLib css="apps.aem-learning"/>
+<ui:includeClientLib js="apps.aem-learning"/>
 ```
 # Documentation
 * [Using Client-Side Libraries](https://docs.adobe.com/content/help/en/experience-manager-65/developing/introduction/clientlibs.html)
 * [Client side libraries - WKND tutorial](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/client-side-libraries.html)
+* [Getting started with HTL](https://docs.adobe.com/content/help/en/experience-manager-htl/using/getting-started/getting-started.html#loading-client-libraries)
+* [Blog post on clientlibs](http://www.sgaemsolutions.com/2017/06/clientlibs-in-aem-63-part1.html)
