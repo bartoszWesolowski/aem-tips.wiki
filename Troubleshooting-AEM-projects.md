@@ -73,3 +73,4 @@ Either:
 * [Sling logging](https://sling.apache.org/documentation/development/logging.html)
 * [Create custom log file](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/monitoring-and-maintaining.html#create-a-custom-log-file)
 * [Monitoring and Maintaining Your CQ instance](https://helpx.adobe.com/in/experience-manager/6-4/sites/deploying/using/monitoring-and-maintaining.html)
+* [Troubleshooting Replication](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/troubleshoot-rep.html)
