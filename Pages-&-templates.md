@@ -1,6 +1,9 @@
 # Pages and Templates
 ## Editable Templates
 * Tools > General > Templates
+* editable templates and policies are stored unde `/conf`
+* at root of each site (for example `/content/wknd`) you can set a `cq:allowedTemplates` property (available in page properties) to fix which templates should be used for particular page
+
 Main areas:
 * `Structure` - defines components that are a part of the template. These will not be editable by content authors. Components in this mode might be locked (they can be edited on template only) or unlocked (can be edited on page based on template)
 * `Initial Content` - defines components that the template will start with, these can be edited and/or deleted by content authors
