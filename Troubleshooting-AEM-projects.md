@@ -15,6 +15,7 @@
 AEM allows to configure separate log file for an individual service. This allows to set logging in individual file, with specific log level, rotation options and message format. Can be helpful for debugging if a different log level is needed for given service. 
 
 To create custom log file either go to the web console and create new entries for Logger Configuration and Logger Writer Factory or create config files in your project repository that will create desired log file when the application is deployed. 
+
 **Apache Sling Logging Logger Configuration (Factory Configuration)**
 * Factory PID: `org.apache.sling.commons.log.LogManager.factory.config`
 * Log File to define the existence of a log file.
