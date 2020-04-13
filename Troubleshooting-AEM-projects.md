@@ -62,6 +62,12 @@ Either:
 * add it directly to command that starts aem
 * in case of an issue use -nofork switch
  
+## Replication
+### Replications getting queued up in the replication agent queues
+* check replication agents on author:  `/etc/replication/agents.author.html`
+* in case queue show `blocked` status - make sure that publish instance is running correctly
+* in case queue show `pending ` status - this might happen when dispatcher/publish takes a lot of time to prepare the response (author is waiting for it) - try to fix the problem with slow responses
+* to debug the issue custom log file might be helpful, create one for categories: `com.day.cq.replication` with `DEBUG` level
 # Documentation
 * [Configuring logging](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configure-logging.html)
 * [Sling logging](https://sling.apache.org/documentation/development/logging.html)
