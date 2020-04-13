@@ -35,6 +35,15 @@ To create custom log file either go to the web console and create new entries fo
 ### Web log tail
 Web console allows to display tail of a log file in the borwser. To do that open web console `SLing -> Log Support`. Then click on desired file name in `Appender` section. This will open an url like: `/system/console/slinglog/tailer.txt?tail=10000&grep=*&name=%2Flogs%2Ferror.log` that will display desired error log. 
 
+## Debbuging
+To enable remote debugging AEM needs to be started with the following parameter: 
+`agentlib:jdwp=transport=dt_socket,address=8000,server=y,suspend=n` 
+
+Either: 
+* add this param to `CQ_JVM_OPTS` system variable and start AEM with start bat or
+* add it directly to command that starts aem
+* in case of an issue use -nofork switch
+ 
 # Documentation
 * [Configuring logging](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configure-logging.html)
 * [Sling logging](https://sling.apache.org/documentation/development/logging.html)
