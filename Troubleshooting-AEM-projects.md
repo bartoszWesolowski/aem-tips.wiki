@@ -9,6 +9,7 @@
 * Log Level (DEBUG , INFO , WARN , ERROR and FATAL) and Log File , to define the location and log level of the central logging configuration (error.log).
 * Number of Log Files and Log File Threshold to define the size and version rotation of the log file. 
 * Message Pattern defines the format of the log messages.
+![global logging config](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/global-logging-configuration.PNG)
 
 ### Creating custom log files
 AEM allows to configure separate log file for an individual service. This allows to set logging in individual file, with specific log level, rotation options and message format. Can be helpful for debugging if a different log level is needed for given service. 
@@ -21,14 +22,17 @@ AEM allows to configure separate log file for an individual service. This allows
 * helpful during development; for example, to log TRACE messages for a specific service in a specific log file.
 * helpful in a production environment; for example, to have messages about a specific service logged to an individual log file for easier monitoring.
 
+![Logger configuration](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/apache-sling-logging-logger-confoguration-factory.PNG)
+
 **Apache Sling Logging Writer Configuration (Factory)**
 * Factory PID: `org.apache.sling.commons.log.LogManager.factory.writer`
 * Log File to define the existence of a log file.
 * Number of Log Files to define the version rotation.
 * Allowed size of log file or rotation scheduler.
 
+![Logging Writer configuration](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/apache-sling-logging-logger-writer-comfiguration.PNG)
 ### Web log tail
-Web console allows to display tail of a log file in the borwser. To do that open web console
+Web console allows to display tail of a log file in the borwser. To do that open web console `SLing -> Log Support`. Then click on desired file name in `Appender` section. This will open an url like: `/system/console/slinglog/tailer.txt?tail=10000&grep=*&name=%2Flogs%2Ferror.log` that will display desired error log. 
 
 # Documentation
 * [Configuring logging](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configure-logging.html)
