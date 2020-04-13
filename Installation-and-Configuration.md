@@ -87,6 +87,8 @@ For all options see _Further options available from the Quickstart file_ section
 
 **Note that parameters passed as command line argument takes precedence over run mode and port that can be set up in the file name. Running `java -jar -Xmx1024M cq-author-p4502.jar -r publish -p 4503` will run publish on 4053 port**
 
+### Enabling debug
+To start AEM with debug mode this JVM parameter must be added to command that starts AEM: `-agentlib:jdwp=transport=dt_socket,address=8000,server=y,suspend=n`. This can done by adding this param to `CQ_JVM_OPTS` variable (if AEM is started with start script) or passed directly to command (8000 is the default port and can be changed). 
 ## Adobe documentation
 * [Technical requirements](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/introduction/technical-requirements.html)
 * [Deploying User Guide](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/home.html)
