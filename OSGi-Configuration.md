@@ -102,15 +102,8 @@ CRX Sling Client Repository `../com/day/crx/sling/client/impl/CRXSlingClientRepo
 By default directory **crx-quickstart/install** is watched for files. This folder does not exist, but simply can be created at runtime.
 If a bundle, configuration or content package is put into this directory, it is automatically picked up and installed. If it's removed, it gets uninstalled. It is another way to put bundles, content packages or configurations to the repository. This might be useful in development or when the web console is not available. 
 
-
-# Logging
-## Global logging
-
-## Loggers and Writers for Individual Services
-AEM allows to configure separate log file for an individual service. This allows to set loggin in individual file, with specific log level, rotation options and message format. Can be helpful for debugging if a different log level is needed for given service. 
  
 # Adobe documentation
 * [Configuring OSGi](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configuring-osgi.html)
-* [Configuring logging](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configure-logging.html)
 
 
