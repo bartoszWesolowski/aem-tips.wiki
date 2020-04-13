@@ -32,6 +32,23 @@ To create custom log file either go to the web console and create new entries fo
 * Allowed size of log file or rotation scheduler.
 
 ![Logging Writer configuration](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/apache-sling-logging-logger-writer-comfiguration.PNG)
+## Accessing logs 
+By default all logs are available under:
+* `<cq-installation-dir>/crx-quickstart/logs/`
+* `<cq-installation-dir>/crx-quickstart/repository/`
+
+Default log files:
+access.log
+All access requests to AEM WCM and the repository are registered here.
+* `audit.log` - Moderation actions are registered here.
+* `error.log` - Error messages (of varying levels of severity) are registered here.
+* `request.log` - Each access request is registered here together with the response.
+* `stderr.log` - Holds error messages, again of varying levels of severity, generated during startup. By default the log level is set to Warning (WARN)
+* `stdout.log` - Holds logging messages indicating events during startup.
+* `upgrade.log` - Provides a log of all upgrade operations that runs from the com.day.compat.codeupgrade and com.adobe.cq.upgradesexecutor packages.
+* `s7access-<yyyy>-<mm>-<dd>.log` - This log is only used if dynamic media is enabled. The s7access log records each request made to Dynamic Media through /is/image and /is/content.
+* `ImageServer-<PortId>-yyyy>-<mm>-<dd>.log` - This log is only used if dynamic media is enabled. It provides statistics and analytical information used for analyzing behavior of the internal ImageServer process. 
+
 ### Web log tail
 Web console allows to display tail of a log file in the borwser. To do that open web console `SLing -> Log Support`. Then click on desired file name in `Appender` section. This will open an url like: `/system/console/slinglog/tailer.txt?tail=10000&grep=*&name=%2Flogs%2Ferror.log` that will display desired error log. 
 
@@ -48,3 +65,4 @@ Either:
 * [Configuring logging](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/configure-logging.html)
 * [Sling logging](https://sling.apache.org/documentation/development/logging.html)
 * [Create custom log file](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/monitoring-and-maintaining.html#create-a-custom-log-file)
+* [Monitoring and Maintaining Your CQ instance](https://helpx.adobe.com/in/experience-manager/6-4/sites/deploying/using/monitoring-and-maintaining.html)
