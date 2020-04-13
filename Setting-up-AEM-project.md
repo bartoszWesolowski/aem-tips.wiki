@@ -62,6 +62,8 @@ Profiles:
 
 The `ui.frontend` module is created to accelerate front end development. As AEM client libraries have limited support to new FE technologies this module includes a bridge between chosen FE technology and AEM clientlibs. On the build phase module will transform css/sass/js/ts files into a client lib and create a clientlib under `ui.apps` - this clientlib will be deployed to AEM. 
 ![ui.frontend module diagram](https://docs.adobe.com/content/dam/help/experience-manager-learn.en/help/getting-started-wknd-tutorial-develop/assets/client-side-libraries/ui-frontend-architecture.png)
+
+Transition between webpack module and client lib is possible because of [AEM clientlib generator](https://github.com/wcm-io-frontend/aem-clientlib-generator). 
 ### Maven plugins
 
 ## Documentation
@@ -69,3 +71,4 @@ The `ui.frontend` module is created to accelerate front end development. As AEM 
 * [Maven Archetype](https://github.com/adobe/aem-project-archetype)
 * [Maven Archetype Overview](https://docs.adobe.com/content/help/en/experience-manager-core-components/using/developing/archetype/overview.html)
 * [Frontend module](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/client-side-libraries.html)
+* [AEM clientlib generator](https://github.com/wcm-io-frontend/aem-clientlib-generator)
