@@ -134,6 +134,15 @@ To include only js/css use:
 <ui:includeClientLib css="apps.aem-learning"/>
 <ui:includeClientLib js="apps.aem-learning"/>
 ```
+
+## Configuring custom client libs for page template
+In the most cases clientlibs are included on a page directly on a page renderer (call to the clientlibs tag/template) or set up on template policy. The first case is straight forward - page renderer must call the clientlib template. The second one is more generic which allows to manage which clientlibs are added to particular template. 
+
+In case there are some clientlibs that are large and are not used globally it is a good idea to add them as a property of a template that will need them. To do that go to templates page `/libs/wcm/core/content/sites/templates.html/conf`, select template that should include custom clientlibs, click on page information button in top left corner  ![page info icon](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/page-info-icon.PNG)  and open `page policy`. In properties select which clientlibs should be included on this particular template. Those values are then process by `/apps/core/wcm/components/page/v2/page/footer.html` and `/apps/core/wcm/components/page/v2/page/headlibs.html`. 
+
+
+![template policy](https://github.com/bartoszWesolowski/aem-base/blob/master/wiki/images/template-policy-clientlibs.PNG)
+
 # Documentation
 * [Using Client-Side Libraries](https://docs.adobe.com/content/help/en/experience-manager-65/developing/introduction/clientlibs.html)
 * [Client side libraries - WKND tutorial](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/client-side-libraries.html)
