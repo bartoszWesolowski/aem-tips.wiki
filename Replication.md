@@ -13,5 +13,13 @@ Replication, to a publish instance or dispatcher, takes place in several steps:
 * multiple author and publish environments can be configured.
 
 ![Replication flow](https://docs.adobe.com/content/dam/help/experience-manager-64.en/help/sites-deploying/assets/chlimage_1-144.png)
+
+## Batch Replication
+The batch replication does not replicate individual pages or assets, but waits for the fist threshold of the two, based on time or size, to be triggered.
+It then packs all replication items into a package, which is then replicated as one single file to the publisher.
+The publisher will unpack all the items, save them and report back to the author.
+
+
 # Documentation
-[Replication](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/replication.html)
+* [Replication](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/replication.html)
+* [Troubleshooting Replication](https://docs.adobe.com/content/help/en/experience-manager-64/deploying/configuring/troubleshoot-rep.html)
