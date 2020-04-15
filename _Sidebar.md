@@ -16,7 +16,6 @@
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Pages-&-templates">Pages & Templates</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Experience-Fragments">Experience Fragments</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Replication">Replication</a></li>
-
     </ul>
   </li>
 </ul>
