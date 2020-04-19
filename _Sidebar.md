@@ -2,7 +2,7 @@
   <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki">Home</a></li>
   <li> <a href="https://github.com/bartoszWesolowski/aem-base/wiki/Installation-and-Configuration">Installation and Configuration</a>
     <ul>
-      <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/OSGI-&-Logging">OSGI & Logging</a></li>
+      <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/OSGi-Configuration">OSGI & Logging</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Basic-Configuration-Steps">Basic configuration</a> 
       </li>
     </ul>
