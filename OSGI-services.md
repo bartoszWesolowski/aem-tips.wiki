@@ -7,6 +7,8 @@
 Properties:
 * `sling.servlet.resourceTypes` (string or array of strings) - either this or `sling.servlet.paths` must be set to register servlet, if both set Servlet is registered both ways
 * `sling.servlet.selectors` - single or multiple string value, if set the first selector int the URL must match value from this property to invoke the servlet (servlet will be invoked if at leas one selector is matched by the first selector in the requested url). This property is only considered for the registration with `sling.servlet.resourceTypes`.
+* `sling.servlet.extensions` - similar as selectors - property valid for resourceType servlet, single or multiple value
+* `sling.servlet.methods` - by default GET/HEAD, value `*` will bind this servlet to all methods
 
 
 **Example**
