@@ -1,4 +1,4 @@
-# OSGi services 
+# Custom OSGi services 
 
 # Sling Servlets
 * extends HttpServlet class
