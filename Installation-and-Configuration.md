@@ -70,7 +70,7 @@ Methods to configure run modes (with the order of resolution):
 
 
 ** Sling properties file **
-* `<cq-installation-dir>/crx-quickstart/launchpad/sling.properties.`
+* `<cq-installation-dir>/crx-quickstart/conf/sling.properties.`
 * property name: `sling.run.modes`
 * example: `sling.run.modes=publish,development`
 
