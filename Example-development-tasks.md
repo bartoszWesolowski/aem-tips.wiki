@@ -12,7 +12,8 @@ Possible solutions:
 * Add `-r` parameter to start command: `java - jar quickstart.jar -r author,integration` (can also be -Dsling.run.modes=)
 
 
-### Create package with configuration for a service with PID `com.day.cq.wcm.core.impl.VersionManagerImpl` with property `versionmanager.createVersionOnActivation=true` for run modes `author` and `publish`:
+### Create package with configuration for a service `author` and `publish`:
+* PID `com.day.cq.wcm.core.impl.VersionManagerImpl` with property `versionmanager.createVersionOnActivation=true` for run modes
 1. Under /apps/project-dir create two nodes: `config.author` and `config.publish` (sling:Folder)
 2. Under each create node `com.day.cq.wcm.core.impl.VersionManagerImpl` of type `sling:OsgiConfig` and add property with correct value
 
