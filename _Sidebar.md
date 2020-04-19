@@ -14,6 +14,7 @@
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Setting-up-AEM-project">Project setup</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Client-libraries">Client libraries</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Custom-OSGI-services">Custom OSGi Services</a></li>
+      <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Creating-system-user">System users</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Pages-&-templates">Pages & Templates</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Experience-Fragments">Experience Fragments</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Replication">Replication</a></li>
