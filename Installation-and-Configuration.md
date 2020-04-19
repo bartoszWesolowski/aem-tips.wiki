@@ -46,8 +46,9 @@ Run modes allow you to tune your AEM instance for a specific purpose; for exampl
 * Define additional bundles to be installed for particular mode
 * Instance run modes can be checked under `/system/console/status-slingsettings`
 ### Fixed run modes
-Can be set when AEM is installed (started for the first time) and **can not change later on**. There are 4 fixed run modes `author`/`publish` and `samplecontent`/`nosamplecontent` (only one from each pair can be used at the same time).
+Can be set when AEM is installed (started for the first time) and **can not change later on**. There are 4 fixed run modes `author`/`publish` and `samplecontent`/`nosamplecontent` (only one from each pair can be used at the same time). If both are specified, only the first run mode is used.
 
+ 
 Production installations should use `nosamplecontent` run mode. 
 
 ### Customized Run Modes
