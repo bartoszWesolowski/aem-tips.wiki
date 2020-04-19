@@ -63,10 +63,18 @@ Applying desired configuration per run mode can be done by creating a folder wit
 
 ### Starting AEM with specific run mode
 Methods to configure run modes (with the order of resolution):
-1. sling.properties
-2. `-r` command line param, for example `java -jar cq-56-p4545.jar -r dev`
-3. system properties
-4. Filename detection (only for author/publish run modes set in the AEM jar file name)
+1. Filename detection (only for author/publish run modes set in the AEM jar file name)
+2. sling.properties
+3. `-r` command line param, for example `java -jar cq-56-p4545.jar -r dev` (it can also use `-Dsling.run.modes` parameter)
+4. system properties `CQ_RUNMODE`
+
+
+** Sling properties file **
+* `<cq-installation-dir>/crx-quickstart/launchpad/sling.properties.`
+* property name: `sling.run.modes`
+* example: `sling.run.modes=publish,development`
+
+The run mode specified in the naming of the jar file takes precedence. If run modes are not specified in the naming of the jar file, the values in the sling.properties file are used. If run modes are not specified in either the naming of the jar file or the sling.properties file, the system property (or JVM argument) is used.
 
 ### Change location of temp directory
 The default location of the temporary folder of the java machine is /tmp . AEM uses this folder too, for example when building packages.
