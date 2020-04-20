@@ -134,4 +134,5 @@ public class ExampleEventLIstenerImpl implements EventListener {
 ```
 
 # Documentation
-[Sling Servlet documentation](https://sling.apache.org/documentation/the-sling-engine/servlets.html)
+* [Sling Servlet documentation](https://sling.apache.org/documentation/the-sling-engine/servlets.html)
+* [Event listener example](https://helpx.adobe.com/experience-manager/using/maven_arch12_event_listener.html)
