@@ -133,6 +133,51 @@ public class ExampleEventLIstenerImpl implements EventListener {
     }
 ```
 
+## Sling schedulers 
+* perform some action periodically or at given time
+* can be scheduled as OSGi service that implements Runnable with properties passed as service configuration properties
+* can be scheduled manually via Sling Scheduler API
+
+### Sling scheduler as OSGi service
+* can use property syntax to specify scheduling properties
+* can use ObjectClassDefinition to provide a scheduler service with configurable options
+
+**Object class definition used for scheduler**
+* note that `_` in OCD class properties will be available as `.` in felix config, `scheduler_expression` -> `scheduler.expression`
+```
+@Designate(ocd=SimpleScheduledTask.Config.class)
+@Component(service=Runnable.class)
+public class SimpleScheduledTask implements Runnable {
+
+    @ObjectClassDefinition(name="A scheduled task",  description = "...")
+    public static @interface Config {
+
+        @AttributeDefinition(name = "Cron-job expression")
+        String scheduler_expression() default "*/30 * * * * ?";
+
+        @AttributeDefinition(name = "Concurrent task", description = "Whether or not to schedule this task concurrently")
+        boolean scheduler_concurrent() default false;
+
+        @AttributeDefinition(name = "A parameter", description = "..")
+        String myParameter() default "";
+    }
+
+    private String myParameter;
+    
+    @Override
+    public void run() {
+        // ...
+    }
+
+    @Activate
+    protected void activate(final Config config) {
+        myParameter = config.myParameter();
+    }
+
+}
+```
+
+
 # Documentation
 * [Sling Servlet documentation](https://sling.apache.org/documentation/the-sling-engine/servlets.html)
 * [Event listener example](https://helpx.adobe.com/experience-manager/using/maven_arch12_event_listener.html)
