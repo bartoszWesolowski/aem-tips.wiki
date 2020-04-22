@@ -72,5 +72,14 @@ Example: Resource that can be adapted to MyService interface:
 @Model(adaptables = Resource.class, adapters = MyService.class)
 public class MyModel implements MyService { ... }
 ```
+
+## Model Exporter
+* allows to export a resource to JSON (OOTB), or any data type (custom development needed)
+* create a servlet that will handle all requests with `.model` selector for registered resource type
+* model mapped to resource type
+* @Exporter annotation (json exporter available OOTB)
+* can be used for SPA
+
 Documentation
 * [Sling Models ](https://sling.apache.org/documentation/bundles/models.html)
+* [Developing Sling model exporter](https://docs.adobe.com/content/help/en/experience-manager-learn/foundation/development/develop-sling-model-exporter.html)
