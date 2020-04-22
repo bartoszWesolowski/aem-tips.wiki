@@ -64,5 +64,13 @@ public class MyModel {
     }
 }
 ```
+
+**Alternative adapter class**
+* allows to adapt to a multiple classes/interfaces
+Example: Resource that can be adapted to MyService interface:
+```
+@Model(adaptables = Resource.class, adapters = MyService.class)
+public class MyModel implements MyService { ... }
+```
 Documentation
 * [Sling Models ](https://sling.apache.org/documentation/bundles/models.html)
