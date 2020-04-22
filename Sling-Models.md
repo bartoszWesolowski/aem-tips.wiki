@@ -4,6 +4,12 @@
 * OOTB works with OSGi services, request attributes
 * simplifies extracting data from the JCR resource 
 
+This header must be added to bundle manifest:
 
+```
+<Sling-Model-Packages>
+  org.apache.sling.models.it.models
+</Sling-Model-Packages>
+```
 Documentation
 * [Sling Models ](https://sling.apache.org/documentation/bundles/models.html)
