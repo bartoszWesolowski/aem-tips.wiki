@@ -2,7 +2,18 @@
 * Implement bushiness processes
 * Performed desired action on assets and pages (workflow payload) - for example creating asset rendition
 * Each workflow consist of multiple steps executed after each other
- 
+* Workflow model is made of `WorkflowNodes` and `WorkflowTransitions` and always has a start and end nodes
+* Runtime stored in `/var` directory - deploying changes through package will modify model definition in `/conf`, workflows that have already started will not be affected as they are connected to runtime model
+* To apply changes to the workflow model is has to be synced - without that changes will not be applied (only changes in reference ECMA scripts will me applied as they are kept separately)
+* Workflow can be Terminated, Suspended, Resumed and Restarted. Completed and terminated instances of a workflow are archived
+
+## Transient Workflows
+Standard workflows save runtime (history) information during their execution. You can also define a workflow model as Transient to avoid such history being persisted. This is used for performance tuning as it saves/avoids the time/resources used for persisting the information.
+Transient workflows can be used for any workflows that:
+* are run often.
+* do not need the workflow history.
+
+Does not support `Go To` step.
 
 Workflow execution - workflow instance is created and running (workflow was started):
 1. First step of workflow is executed
@@ -65,5 +76,7 @@ public class CreateTaskForAssetCollaborators implements WorkflowProcess {
 * Add `Process Step` to the workflow parsys
 * Open step properties and select desired implementation to be invoked in this process
 * Workflow model stored in `/conf` directory
-* Runtime stored in `/var` directory - deploying changes through package will modify model definition in `/conf`, then in can be synced manually to update the runtime definition when other executions of the workflow are done
 * 
+
+# Documentation
+* [Developing and Extending Workflows](https://docs.adobe.com/content/help/en/experience-manager-64/developing/extending-aem/extending-workflows/workflows.html)
