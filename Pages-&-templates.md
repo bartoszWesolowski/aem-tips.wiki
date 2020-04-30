@@ -3,8 +3,10 @@
 * Tools > General > Templates
 * editable templates and policies are stored unde `/conf`
 * at root of each site (for example `/content/wknd`) you can set a `cq:allowedTemplates` property (available in page properties) to fix which templates should be used for particular page
+* uses content policies to persist design properties 
+* changes on template will reflect changes on pages created with that template
 
-Main areas:
+**Main areas**:
 * `Structure` - defines components that are a part of the template. These will not be editable by content authors. Components in this mode might be locked (they can be edited on template only) or unlocked (can be edited on page based on template)
 * `Initial Content` - defines components that the template will start with, these can be edited and/or deleted by content authors
 * `Policies` - defines configurations on how components will behave and what options authors will have available. Policies can be reused in multiple places which minimize configuration duplication. 
@@ -19,6 +21,11 @@ Policy are similar to configurations. The advantage of component policy is that 
 
 ### Layout container policy
 Policy of a layout container contains a configuration that controls which components can be added to this layout (similar mechanism as design configuration in static templates). 
+
+## Static templates
+* created and configured by developers, under `/apps/`
+* use design mode to persist design properties
+* changes to template structure will not reflect page already created based on it
 
 
 # Documentation
