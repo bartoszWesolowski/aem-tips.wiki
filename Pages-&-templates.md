@@ -57,9 +57,10 @@ Policy of a layout container contains a configuration that controls which compon
 * created and configured by developers, under `/apps/`
 * use design mode to persist design properties
 * changes to template structure will not reflect page already created based on it
-
+* `cq:Template` node
 
 # Documentation
 * [Editable Templates](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/pages-templates.html)
 * [Template types](http://myaemlearnings.blogspot.com/2018/03/creation-of-template-types-for-editable.html)
 * [Template authoring](https://docs.adobe.com/content/help/en/experience-manager-65/authoring/siteandpage/templates.html)
+* [Static templates](https://docs.adobe.com/content/help/en/experience-manager-65/developing/platform/templates/page-templates-static.html)
