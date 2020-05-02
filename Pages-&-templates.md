@@ -59,6 +59,12 @@ Policy of a layout container contains a configuration that controls which compon
 * changes to template structure will not reflect page already created based on it
 * `cq:Template` node
 
+Making template available in content structure is managed by the following properties:
+* `allowedChildren` - Path of a template that is allowed to be a child of this template.
+* `allowedParents` - Path of a template that is allowed to be a parent of this template.
+* `allowedPaths` - Path of a page that is allowed to be based on this template
+
+
 # Documentation
 * [Editable Templates](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/pages-templates.html)
 * [Template types](http://myaemlearnings.blogspot.com/2018/03/creation-of-template-types-for-editable.html)
