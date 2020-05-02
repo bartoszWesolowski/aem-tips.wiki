@@ -15,6 +15,11 @@
 
 By default new templates will be in a `draft` state - this means that author can not use this template yet. After template it's configured it has to be enabled to make it available for authors. To do that open templates view select template do enable, click on `...` button and then `enable`. 
 
+Author can configure which templates can be used in different content branches. This can be set in page properties (advance tab). For example to use all templates available for the project the following value can be set: 
+* `/conf/<your-folder>/settings/wcm/templates/.*`
+
+If this is not set on a page level this value will be searched in the parent pages (first found will be applied)
+
 ## Template type
 * Created by developers - has to be created with AEM interface and some of the properties needs to be added manually (either in crx or in directly on source control)
 * OOTB templates types available under `/libs/settings/wcm/template-types`
@@ -57,3 +62,4 @@ Policy of a layout container contains a configuration that controls which compon
 # Documentation
 * [Editable Templates](https://docs.adobe.com/content/help/en/experience-manager-learn/getting-started-wknd-tutorial-develop/pages-templates.html)
 * [Template types](http://myaemlearnings.blogspot.com/2018/03/creation-of-template-types-for-editable.html)
+* [Template authoring](https://docs.adobe.com/content/help/en/experience-manager-65/authoring/siteandpage/templates.html)
