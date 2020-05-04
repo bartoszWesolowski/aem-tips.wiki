@@ -15,7 +15,7 @@
 * Can be used on site via AEM Content Fragment Component
 * Can expose data to 3rd party services as JSON 
 * Capture pure data (separated from the presentation)
-* Tools -> Assets -> Content Fragments - to create content fragments model'
+* `Tools -> Assets -> Content Fragments` - to create content fragments model'
 * Content fragment component can be created under assets (parent node must have a config that allows content fragments)
 * Editing content fragment model similar to editing metadata schema for asset
 * Content fragment model -> a definition of data format, Content Fragment -> an instance of content fragment model with all data populated (class -> instance of a class relation).
