@@ -20,7 +20,8 @@
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Replication">Replication</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/FileVault">FileVault</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Users-&-Groups">User & Groups</a></li>
-      <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Troubleshooting-AEM-projects">Troubleshooting</a></li>
+      <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Troubleshooting-AEM-projects">Troubleshooting</a>
+      <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Example-development-tasks">Example development tasks</a></li>
     </ul>
   </li>
 </ul>
