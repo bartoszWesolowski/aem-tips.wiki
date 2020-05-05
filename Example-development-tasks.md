@@ -20,3 +20,31 @@ Possible solutions:
 Notes:
 * config will be used only if **all run** modes of the directory matches instance run modes
 * if multiple the config with **most matching run** modes is used
+
+## Troubleshooting 
+
+### Create custom log file
+When debug port is not enabled for an instance a easy way to debug selected services is to create custom log file with low debug level (changing debug level for all log files makes it hard to use as AEM logs a lot of messages when processing requests).
+
+This task can be done via config deployment (if logger will be added also to the project repository) or from web console.
+
+**Services to be added**
+1. Logger for selected classes/pacakges - new service instance using service factory `org.apache.sling.commons.log.LogManager.factory.config`
+ * **Apache Sling Logging Logger Configuration**
+ * `org.apache.sling.commons.log.LogManager.factory.config-custom-logger`
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    jcr:primaryType="sling:OsgiConfig"
+    org.apache.sling.commons.log.pattern="{String}{0,date,dd.MM.yyyy HH:mm:ss.SSS} *{4}* [{2}] {3} {5}"
+    org.apache.sling.commons.log.names="[com.aemexampless.aem.services]"
+    org.apache.sling.commons.log.file="logs/custom-log-file.log"
+    org.apache.sling.commons.log.level="trace"
+    org.apache.sling.commons.log.additiv="true" />
+
+```
+2. Optionally `Apache Sling Logging Writer Configuration` can be created to control log file rotation
+* config factory
+* number of files to keep
+* strategy for removing old files 
+
