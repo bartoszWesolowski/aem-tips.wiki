@@ -21,7 +21,6 @@
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/FileVault">FileVault</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Users-&-Groups">User & Groups</a></li>
       <li><a href="https://github.com/bartoszWesolowski/aem-base/wiki/Troubleshooting-AEM-projects">Troubleshooting</a></li>
-
     </ul>
   </li>
 </ul>
