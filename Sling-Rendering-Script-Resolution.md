@@ -9,6 +9,10 @@ When handling error code responses Sling uses the status code as request extensi
 Example handlers for error responses:
 * `/apps/sling/servlet/errorhandler/404.html`
 * `/apps/sling/servlet/errorhandler/500.jsp`
+
+**Custom exception handler**
+* similar for custom status code handler - in this case exception class name is used as rendering script exception (supports exception hierarchy - if script for exception name is not found Sling will look for parent exceptions)
+
 # Documentation
 * [URL decomposition](https://sling.apache.org/documentation/the-sling-engine/url-decomposition.html)
 * [Sling Cheatsheet](https://docs.adobe.com/content/help/en/experience-manager-65/developing/platform/sling-cheatsheet.html)
