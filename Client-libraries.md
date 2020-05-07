@@ -12,13 +12,15 @@ Client library is a node with the following definition:
     allowProxy="{Boolean}true"
     categories="[aem-examples.base]"
     dependencies="[cq.authoring.editor]"
-    embed="[aem-examples.grid]"/>
+    embed="[aem-examples.grid]"
+    channels="[touch]"/>
 ```
 * `jcr:primaryType` must be set to `cq:ClientLibraryFolder`
 * `allowProxy` - set to true allows to store clientlibs under `/apps` but deliver the clienlibs over path prefixed with `/etc.clientlibs` to avoid exposing any resource under /apps
 * `categories` - an array of tags that client lib can be referred by
 * `dependencies` - all client libs that are required by this client lib. The script that includes this client lib will also generate a link to all dependencies
 * `embed` - tags of client libraries that will be embedded into this client library (at runtime code generated for this library will also include code of embedded libraries). Embedding code is useful for providing access to libraries that are stored in secured areas of the repository.
+* `channels` - 
 
 **Difference between embed and dependencies**
 * when depnendency is used it will cause a page to generate another request to other client library
