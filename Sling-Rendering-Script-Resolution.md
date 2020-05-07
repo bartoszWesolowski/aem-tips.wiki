@@ -13,6 +13,13 @@ Example handlers for error responses:
 **Custom exception handler**
 * similar for custom status code handler - in this case exception class name is used as rendering script exception (supports exception hierarchy - if script for exception name is not found Sling will look for parent exceptions)
 
+## Rendering script resolution
+* a rendering script for method different than GET can be used - the method name must be included in script name, for example `componentName.POST.esp .`
+* selectors can be used to change which rendering script will be used
+
+### Selectors
+* selectors can be used to display same content in a different way, for example Google Accelerated Mobile Pages selector `amp` can be introduce to render components in a friendly way
+
 # Documentation
 * [URL decomposition](https://sling.apache.org/documentation/the-sling-engine/url-decomposition.html)
 * [Sling Cheatsheet](https://docs.adobe.com/content/help/en/experience-manager-65/developing/platform/sling-cheatsheet.html)
