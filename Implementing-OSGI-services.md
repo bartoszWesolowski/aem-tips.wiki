@@ -1,4 +1,15 @@
-# Custom OSGi services 
+# Implementing OSGi services 
+## General
+* services are deployed in a bundle
+
+Bundle:
+* jar file + Manifert with properties like `Bundle-Name`, `Bundle-SymbolicName`, `Bundle-Version`, `Export-Package`, `Import-Package`
+
+### Referencing Services
+To reference a service use `@Reference` annotation with following properties:
+* `cardinality` - MANDATORY (default - exactly one instance needed), `OPTIONAL`, `MULTIPLE`, `AT_LEAST_ONE` - in case a referenced service is required it is injected before calling activate method. Activate method should not rely on optional services
+* `policy` - STATIC, DYNAMIC
+* `policyOption` - `RELUCTANT` (default), `GREEDY`
 
 # Sling Servlets
 * extends HttpServlet class
