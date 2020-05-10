@@ -7,9 +7,22 @@ Bundle:
 
 ### Referencing Services
 To reference a service use `@Reference` annotation with following properties:
-* `cardinality` - MANDATORY (default - exactly one instance needed), `OPTIONAL`, `MULTIPLE`, `AT_LEAST_ONE` - in case a referenced service is required it is injected before calling activate method. Activate method should not rely on optional services
-* `policy` - STATIC, DYNAMIC
-* `policyOption` - `RELUCTANT` (default), `GREEDY`
+* `cardinality` - `MANDATORY` (default - exactly one instance needed), `OPTIONAL`, `MULTIPLE`, `AT_LEAST_ONE` - in case a referenced service is required it is injected before calling activate method. Activate method should not rely on optional services
+* `policy` - `STATIC` - if a static reference change is applied then this policy will reactivate component, `DYNAMIC` - in case a change in a rererence service is applied with this policy component will not be reactivated - only the reference will be updated with unbind/bind methods
+* `policyOption` - `RELUCTANT` (default) - minimize the affect of changes in referenced services on this referenced field, `GREEDY` - changes referenced services will affect this field when this policy is set
+* `policy` and `policyOption` are tightly connected. paring them up defines how the reference will act upon changes in the OSGi container (like registering new service or un-registering  the service). Also reference cardinality will change the behavior of this options.
+See the following table for more details: [here](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.component.html#service.component-policy.option.action)
+
+* 'fieldOption` - `REPLACE` (default), only for single value references, must be used for STATIC references, `UPDATE` - only for DYNAMIC references with multiple cardinality
+
+**Circular references**
+When services creates a Circular dependency OSGi will log an error that states that circular dependency can not be satisfied. The only way a circular dependency can be resolved is when one of the dependencies in cycle is OPTIONAL
+
+
+
+
+
+
 
 # Sling Servlets
 * extends HttpServlet class
@@ -20,6 +33,7 @@ Properties:
 * `sling.servlet.selectors` - single or multiple string value, if set the first selector int the URL must match value from this property to invoke the servlet (servlet will be invoked if at leas one selector is matched by the first selector in the requested url). This property is only considered for the registration with `sling.servlet.resourceTypes`.
 * `sling.servlet.extensions` - similar as selectors - property valid for resourceType servlet, single or multiple value
 * `sling.servlet.methods` - by default GET/HEAD, value `*` will bind this servlet to all methods
+
 
 **Example**
 
