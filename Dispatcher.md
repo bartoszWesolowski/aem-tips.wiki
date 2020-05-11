@@ -18,6 +18,40 @@ By default Dispatcher will call AEM in case:
 * If the request URI contains a question mark "?". This usually indicates a dynamic page, such as a search result, which does not need to be cached.
 * The file extension is missing. The web server needs the extension to determine the document type (the MIME-type).
 * The authentication header is set (this can be configured)
+## Sticky connections
+* ensures that documents for one users all composed on same AEM instance
+* it's important for personalized pages and session data (logged in user)
+* when using sticky connection reconsider how caching should be implemented to avoid caching user related data
+
+## Dispatcher in front of author
+* used to improve authoring performance
+* 
+
+## Installing Dispatcher for Apache
+* {download dispatcher](https://docs.adobe.com/content/help/en/experience-manager-dispatcher/using/getting-started/release-notes.html)
+* put `dispatcher-apache<...>.so` into apache httpd `modules` directory
+* copy `dispatcher.any` file to Apache httpd `conf` directory
+
+In `Apache httpd.conf`:
+* add `LoadModule dispatcher_module modules/dispatcher-apache<...>.so`
+* configure dispatcher configuration like `DispatcherConfig`, `DispatcherLog` and `DispatcherLogLevel`
+```
+<IfModule disp_apache2.c>
+    DispatcherConfig conf/dispatcher.any
+    DispatcherLog logs/dispatcher.log 
+    DispatcherLogLevel 3 # 3 - debug, 0 - error
+    DispatcherDeclineRoot 0
+    DispatcherUseProcessedURL 0 # 0 user original url, 1 - uses url processed by handlers triggered before dispatcher (rewrites)
+    DispatcherPassError 0
+    DispatcherKeepAliveTimeout 60
+</IfModule>
+```
+* open Apache `httpd.conf` file and add `LoadModule` to load the dispatcher, 
+
+
+#### Note
+* when you have 2 dispatchers make sure that request always go only through one dispatcher - **dispatcher does not handle requests that come from another dispatcher**
 
 # Documentation
 * [Dispatcher Overview ](https://docs.adobe.com/content/help/en/experience-manager-dispatcher/using/dispatcher.html)
+* [Installing on Apache](https://www.youtube.com/watch?v=f0ky0lYFLmo)
