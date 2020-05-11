@@ -42,11 +42,23 @@ In `Apache httpd.conf`:
     DispatcherLogLevel 3 # 3 - debug, 0 - error
     DispatcherDeclineRoot 0
     DispatcherUseProcessedURL 0 # 0 user original url, 1 - uses url processed by handlers triggered before dispatcher (rewrites)
-    DispatcherPassError 0
+    DispatcherPassError 0 # 0 - errors handled by AEM, 1 - error handled by Apache
     DispatcherKeepAliveTimeout 60
 </IfModule>
 ```
-* open Apache `httpd.conf` file and add `LoadModule` to load the dispatcher, 
+* Set handler:
+```
+<VirtualHost 123.45.67.89>  
+    ServerName www.mycompany.com  
+    DocumentRoot /usr/apachecache/docs  
+    <Directory /usr/apachecache/docs>  
+        <IfModule disp\_apache2.c>  
+            SetHandler dispatcher-handler  
+        </IfModule>  
+        AllowOverride None  
+    </Directory>  
+</VirtualHost>  
+``` 
 
 
 #### Note
