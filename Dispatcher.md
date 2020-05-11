@@ -85,7 +85,53 @@ Environment variables can be used:
   }
 }
 ```
+### Client Headers
+* `/clientheaders`
+* defines which headers will be passed from client to AEM
+* list must contain all headers that will be passed (if customization needed)
 
+```
+/clientheaders
+  {
+  "CSRF-Token"
+  "X-Forwarded-Proto"
+  "referer"
+   ...
+
+  }
+```
+
+### Virtualhosts
+* list of all hostname/URI compintations that Dispatcher accepts for this AEM instance (farm)
+* `*` as wildcard
+* [scheme]host[uri][*] format
+
+```
+  /virtualhosts
+    {
+    "www.myCompany.com"
+    "www.mySubDivison.*"
+    }
+```
+
+All requests:
+
+```
+   /virtualhosts
+    {
+    "*"
+    }
+```
+
+Matching a virtualhost
+* starts from lowest farm and goes up
+* starts with top virtual host and goes down
+* First virtual host that matches scheme, host and uri is used
+* If non found then first match host is used
+* if non found then topmost virtualhost in topmost farm is used (default one should be first vhost in first farm)
+
+### Enabling Secure Sessions - /sessionmanagement
+TODO
 
 #### Note
 * when you have 2 dispatchers make sure that request always go only through one dispatcher - **dispatcher does not handle requests that come from another dispatcher**
