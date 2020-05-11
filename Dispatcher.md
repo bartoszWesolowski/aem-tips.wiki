@@ -60,6 +60,32 @@ In `Apache httpd.conf`:
 </VirtualHost>  
 ``` 
 
+## Dispatcher configuration
+* by default stored in `dispatcher.any` file
+
+### Defining farms
+* define how dispatcher should handle specific website and URL
+* single farms - all requests handled in same way
+* `/farm` property is multi valued
+
+Including config files:
+```
+/farms
+  {
+  $include "myFarm.any" # or "farm_*.any" to include all files matching
+  }
+```
+
+Environment variables can be used: 
+```
+/renders {
+  /0001 {
+    /hostname "${PUBLISH_IP}"
+    /port "8443"
+  }
+}
+```
+
 
 #### Note
 * when you have 2 dispatchers make sure that request always go only through one dispatcher - **dispatcher does not handle requests that come from another dispatcher**
