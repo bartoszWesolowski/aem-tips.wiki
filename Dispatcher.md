@@ -232,13 +232,42 @@ Filter rule consist of:
       /url "/libs/granite/dispatcher/content/vanityUrls.html" # path to vanity servlet
       /file "/tmp/vanity_urls" # file to the path where vanity urls are stored
       /delay 300 # seconds between calls to the aem servlet to update urls
- }```
+ }
+```
 
 #### Resolving filters
 * if multiple patterns apply for a request then the last one is effective
 
 ## Configuring cache
+* `/docroot` - file where files are cached, must be same as document root of web server
+* `/serveStaleOnError` - if set to 1 dispatcher will not delete invalidated content unless render server returns successful response - if AEM responds with error then the outdated html file is served with HTTP status 111
+* `/allowAuthorized - if set to "1" requests containing authorization headers (authorization) or cookies (authorization or login-token) can be cached. This config prevents from servinc cached documents to users who do not have required rights
 
+```
+/cache
+  {
+  /docroot "/opt/dispatcher/cache"
+  /statfile  "/tmp/dispatcher-website.stat"          
+  /allowAuthorized "0"
+      
+  /rules
+    {
+    # List of files that are cached
+    }
+
+  /invalidate
+    {
+    # List of files that are auto-invalidated
+    }
+  }
+  
+```
+
+**Dispatcher will never cache when**
+* request uri contains `?` - dynamic pages
+* file extension is missing - extension needed to get the mime type
+* authentication header is set (can be configured)
+* if AEM responds with `no-cache`, `no-store`, `must-revalidate` headers
 #### Note
 * when you have 2 dispatchers make sure that request always go only through one dispatcher - **dispatcher does not handle requests that come from another dispatcher**
 
