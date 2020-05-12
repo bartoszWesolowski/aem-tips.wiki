@@ -181,6 +181,64 @@ Options:
       }
   }
 ```
+
+### Filter
+* for configuring access to content
+* determines which requests are accepted by apache
+* all that does not match returns 404
+* if no filter defined then all requests are accepted
+* best to use with whitelist strategy -> deny everything, allow what's needed
+
+Filter rule consist of:
+* type: `/allow` or `/deny`
+* element of the request: `/method`, `/url`, `/query`, `/protocol`, `/path`, `/selectors`, `/extension`, `/suffix` and special `/glob` which match the whole request line
+* rules are matched for a request line that is `Method Request-URI HTTP-Version <CRLF>`, for example : `GET /content/geometrixx-outdoors/en.html HTTP.1.1<CRLF>`
+* when creating filter rules use "" for simple patterns, if a pattern is a regular expression the use single quotes
+* Trace logging can be used to debug filtering
+
+```
+/filter {
+    /0001  { /glob "*" /type "deny" }
+    /0002  { /type "allow" /method "POST" /url "/content/[.]*.form.html" }
+    /0003  { /type "deny"  /url "/publish/libs/cq/workflow/content/console/archive*"  }
+    /0004  { /type "allow"  /url "/libs/cq/workflow/content/console/archive*"   }
+    /005  {  /type "allow" /extension '(css|gif|ico|js|png|swf|jpe?g)' }
+    /0081
+      {
+      /type "deny"
+      /selectors '((sys|doc)view|query|[0-9-]+)'
+      /extension '(json|xml)'
+      }
+}
+```
+#### Query strings
+* filter can be used to restrict which query strings are allowed
+* if a rule contains query then it will only matches if query passes the query pattern
+```
+/filter {
+ /0001 { /type "deny" /method "POST" /url "/etc/*" }
+ /0002 { /type "allow" /method "GET" /url "/etc/*" /query "a=*" } # request will be accepted only if it contains the query 
+}
+```
+
+### Vanity urls
+* under farm section
+* when enabled dispatcher periodically call AEM to get the list of vanity urls
+* if page is denied by /filter config then dispatcher check the vanity url list and if the denied url is on the list access is allowed
+* AEM requires additional package to support vanity urls
+
+```
+ /vanity_urls {
+      /url "/libs/granite/dispatcher/content/vanityUrls.html" # path to vanity servlet
+      /file "/tmp/vanity_urls" # file to the path where vanity urls are stored
+      /delay 300 # seconds between calls to the aem servlet to update urls
+ }```
+
+#### Resolving filters
+* if multiple patterns apply for a request then the last one is effective
+
+## Configuring cache
+
 #### Note
 * when you have 2 dispatchers make sure that request always go only through one dispatcher - **dispatcher does not handle requests that come from another dispatcher**
 
