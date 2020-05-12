@@ -131,8 +131,56 @@ Matching a virtualhost
 * if non found then topmost virtualhost in topmost farm is used (default one should be first vhost in first farm)
 
 ### Enabling Secure Sessions - /sessionmanagement
-TODO
+* under `/famrs` property
+* in `/cache` the `/allowAuthorized` must be stet to `0`
+* used along with CUGs - to make pages login protected
 
+```
+/sessionmanagement 
+  { 
+  /directory "/usr/local/apache/.sessions" # required - directory where sessions are stored
+  /encode "md5" #(default to md5, can be hex)
+  /header "HTTP:authorization" # (optional), header (HTTP: prefix), or cookie (COOKIE: prefix) that defines where authorization info is stored
+  /timeout "800" #(optional number of seconds that will cause the session to expire after not being used)
+  }
+```
+### Page renderers
+* `/renders` property defines the AEM instance that will be used to render actual content
+Options:
+* `/receiveTimeout` - number of milliseconds that the response can take, default value is 10 minutes, 504 if reached while parsing response headers, incomplete HTML will be removed in case it was reached while the response body is read (cache will be deleted)
+* `/secure` - if set to "1" then use HTTPS to communicate with AEM
+
+```
+/renders
+  {
+    /myRenderer
+      {
+      # hostname or IP of the renderer, "127.0.0.1" if aem is running on same machine
+      /hostname "aem.myCompany.com"
+      # port of the renderer
+      /port "4503"
+      # connection timeout in milliseconds, "0" (default) waits indefinitely
+      /timeout "0"
+      }
+  }
+```
+#### Providing multiple AEM publish instances
+* requests will be distributed equally between both machines 
+```
+/renders
+  {
+    /myFirstRenderer
+      {
+      /hostname "aem.myCompany.com"
+      /port "4503"
+      }
+    /mySecondRenderer
+      {
+      /hostname "127.0.0.1"
+      /port "4503"
+      }
+  }
+```
 #### Note
 * when you have 2 dispatchers make sure that request always go only through one dispatcher - **dispatcher does not handle requests that come from another dispatcher**
 
