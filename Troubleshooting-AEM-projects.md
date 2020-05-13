@@ -50,6 +50,19 @@ All access requests to AEM WCM and the repository are registered here.
 * `s7access-<yyyy>-<mm>-<dd>.log` - This log is only used if dynamic media is enabled. The s7access log records each request made to Dynamic Media through /is/image and /is/content.
 * `ImageServer-<PortId>-yyyy>-<mm>-<dd>.log` - This log is only used if dynamic media is enabled. It provides statistics and analytical information used for analyzing behavior of the internal ImageServer process. 
 
+#### Request log
+* Logs all requests and responses
+* Logs time needed to render the response
+* This list can be sorted by response time using `crx-quickstart/opt/helpers/rlog.jar` tool
+
+```
+02/Nov/2016:12:17:18 +0530 [5] -> GET /etc/clientlibs/granite/jquery.js HTTP/1.1
+02/Nov/2016:12:17:18 +0530 [6] -> GET /etc/clientlibs/granite/typekit.js HTTP/1.1
+02/Nov/2016:12:17:18 +0530 [6] <- 200 application/x-javascript 16ms 02/Nov/2016:12:17:18 +0530 [7] -> GET /libs/granite/core/content/login/clientlib.js HTTP/1.1
+02/Nov/2016:12:17:18 +0530 [7] <- 200 application/x-javascript 15ms
+02/Nov/2016:12:17:18 +0530 [4] <- 200 text/css 78ms
+```
+* configured by `org.apache.sling.engine.impl.log.RequestLogger`
 ### Web log tail
 Web console allows to display tail of a log file in the borwser. To do that open web console `SLing -> Log Support`. Then click on desired file name in `Appender` section. This will open an url like: `/system/console/slinglog/tailer.txt?tail=10000&grep=*&name=%2Flogs%2Ferror.log` that will display desired error log. 
 
