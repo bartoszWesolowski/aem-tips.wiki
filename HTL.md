@@ -51,3 +51,20 @@
 <p data-sly-text="${0}"></p>     <!--/* outputs: */--> <p>0</p>
 <p data-sly-text="${false}"></p> <!--/* outputs: */--> <p>false</p>
 ```
+
+* By default context is set to **text** but it can be changed
+```html
+============ Markup ============
+<p data-sly-text="${'<strong>Bold and Proud</strong>' @ context='html'}"></p>
+
+============ Output ============
+<strong>Bold and Proud</strong>
+```
+Without context change the default one is used and text is escaped:
+```html
+============ Markup ============
+<p data-sly-text="${'<strong>Bold and Proud</strong>'}"></p>
+
+============ Output ============
+&lt;strong&gt;Bold and Proud&lt;/strong&gt;
+```
