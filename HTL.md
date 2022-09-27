@@ -7,7 +7,7 @@
 * [Full Specyfication](https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md)
 
 # Examples
-## data-sly-text
+## [data-sly-text](https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md#222-text)
 * Sets the content of current element - element content is replaced with given value.
 * Value required
 * Basic example
