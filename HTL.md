@@ -68,3 +68,45 @@ Without context change the default one is used and text is escaped:
 ============ Output ============
 &lt;strong&gt;Bold and Proud&lt;/strong&gt;
 ```
+
+## data-sly-attribute
+* Sets an attribute or a group of attributes on the current element.
+* Attribute value: optional; String for setting attribute content, or Boolean for setting boolean attributes, or Object for setting multiple attributes; removes the attribute if the value is omitted.
+* Attribute identifier: optional; the attribute name; must be omitted only if attribute value is an Object.
+* Attributes are processed left to right (last value will be used in case multiple attributes with same name are present)
+```
+<!--/* given object
+    foobar = {'id': 'foo', 'class': 'bar', 'lang': ''}
+*/-->
+
+============ Markup ============
+<div class="bar1" data-sly-attribute.class="bar2" data-sly-attribute="${foobar}"></div>
+============ Output ============
+<div id="foo" class="bar"></div>
+ 
+============ Markup ============
+<div data-sly-attribute="${foobar}" data-sly-attribute.class="bar2" id="foo2"></div>
+============ Output ============
+<div id="foo2" class="bar2"></div>
+```
+
+* I case the last attribute value is empty then no attribute will be rendered
+```html
+<div lang="${''}"></div>
+<div lang="en" data-sly-attribute.lang></div>
+<div lang="en" data-sly-attribute.lang=""></div>
+<div lang="en" data-sly-attribute.lang="${''}"></div>
+
+============ All of the above output ============
+<!--/* All of the above output: */-->
+<div></div>
+``` 
+
+* Empty attributes are left if no data-sly-attribute is used
+```
+============ Markup ============
+<div title="" data-sly-attribute="${foobar}"></div>
+
+============ Output ============
+<div title="" id="foo" class="bar"></div>
+```
