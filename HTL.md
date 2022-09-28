@@ -110,3 +110,50 @@ Without context change the default one is used and text is escaped:
 ============ Output ============
 <div title="" id="foo" class="bar"></div>
 ```
+
+* boolean atributes are supported
+
+```html
+<input checked="${true}"/>
+<input data-sly-attribute.checked="${true}"/>
+<!--/* Both output: */-->
+<input checked/>
+ 
+<input checked="${false}"/>
+<input data-sly-attribute.checked="${false}"/>
+<!--/* Both output: */-->
+<input/>
+ 
+<!--/* But 'true' or 'false' strings don't work the same way: */-->
+<input checked="${'true'}"/>  <!--/* outputs: */--> <input checked="true"/>
+<input checked="${'false'}"/> <!--/* outputs: */--> <input checked="false"/>
+ 
+<!--/* Consider having attrs={'checked': true} */-->
+<input data-sly-attribute="${attrs}"/>
+<!--/* outputs: */-->
+<input checked/>
+```
+
+* arrays
+```html
+<div title="${['one', 'two', 'three']}"></div>
+<!--/* outputs: */-->
+<div title="one,two,three"></div>
+ 
+<!--/* Like empty strings, empty arrays remove the attribute: */-->
+<div title="${[]}"></div>
+<!--/* outputs: */-->
+<div></div>
+ 
+<!--/* But an array containing just an empty string doesn't get removed: */-->
+<div title="${['']}"></div>
+<!--/* outputs: */-->
+<div title=""></div>
+```
+
+* numbers are cast as strings
+```html
+<div class="${0}"></div>
+<!--/* outputs: */-->
+<div class="0"></div>
+```
