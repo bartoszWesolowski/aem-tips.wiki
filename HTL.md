@@ -69,7 +69,7 @@ Without context change the default one is used and text is escaped:
 &lt;strong&gt;Bold and Proud&lt;/strong&gt;
 ```
 
-## data-sly-attribute
+## [data-sly-attribute](${'$'})
 * Sets an attribute or a group of attributes on the current element.
 * Attribute value: optional; String for setting attribute content, or Boolean for setting boolean attributes, or Object for setting multiple attributes; removes the attribute if the value is omitted.
 * Attribute identifier: optional; the attribute name; must be omitted only if attribute value is an Object.
@@ -171,3 +171,5 @@ Without context change the default one is used and text is escaped:
 <!--/* outputs: */-->
 <div class="0"></div>
 ```
+
+## [data-sly-element](data-sly-attribute )
