@@ -172,4 +172,32 @@ Without context change the default one is used and text is escaped:
 <div class="0"></div>
 ```
 
-## [data-sly-element](data-sly-attribute )
+## [data-sly-element](data-sly-attribute)
+* changes the element tag
+```
+<div data-sly-element="${'h1'}">Blah</div>
+<div data-sly-element="h1">Blah</div>
+
+============ Both Outputs ============
+<h1>Blah</h1>
+```
+* given element has no value
+```
+<div data-sly-element="${''}">Blah</div>
+<div data-sly-element="">Blah</div>
+
+============ Both Outputs ============
+<div >Blah</div>
+```
+* value uses context `elementName` with supported values: `section, nav, article, aside, h1, h2, h3, h4, h5, h6, header, footer, address, main, p, pre, blockquote, ol, li, dl, dt, dd, figure, figcaption, div, a, em, strong, small, s, cite, q, dfn, abbr, data, time, code, var, samp, kbd, sub, sup, i, b, u, mark, ruby, rt, rp, bdi, bdo, span, br, wbr, ins, del, table, caption, colgroup, col, tbody, thead, tfoot, tr, td, th`
+* not supported values: `<script>, <style>, <form>, or <input>`
+```
+    <div data-sly-element="input">
+      some text
+    </div>
+    <div data-sly-element="script">
+      some text
+    </div>
+============ Both Outputs ============
+<div >some text</div>
+```
