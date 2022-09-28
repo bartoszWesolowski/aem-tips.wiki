@@ -201,3 +201,58 @@ Without context change the default one is used and text is escaped:
 ============ Both Outputs ============
 <div >some text</div>
 ```
+
+## [data-sly-test](https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md#225-test)
+* keeps or removes element depending on value
+* content shown if evaluated to `true`
+```
+<p data-sly-test.editOrDesign="${wcmmode.edit || wcmmode.design}">displays the content when in `edit` or `design` mode</p>
+<p data-sly-test="${!editOrDesign && pageProperties.jcr:title}">displays the content when in `edit` or `design` mode and the `pageProperties` contain a non-empty `jcr:title` property</p>
+```
+* value evaluated as boolean but not cased when variable is defined
+```html
+<p data-sly-test.myVar="${'foo'}">${myVar}</p>
+<!--/* outputs: */-->
+<p>foo</p>
+```
+* multiple test with same variable name (values evaluated from top to bottom)
+```
+    <div data-sly-test.variable="${'variable in outer div'}">
+      Variable value="${variable}"
+      <p data-sly-test.variable="${'variable first div in inner p'}">Variable value in first div in p="${variable}"</p>
+    </div>
+    <div data-sly-test.variable="${'variable in second div'}">
+      Variable value in div sibling="${variable}"
+      <p>
+        Variable value in div sibling child p="${variable}"
+      </p>
+    </div>
+
+============ Output ============
+
+    <div>
+      Variable value="variable in outer div"
+      <p>Variable value in first div in p="variable first div in inner p"</p>
+    </div>
+    <div>
+      Variable value in div sibling="variable in second div"
+      <p>
+        Variable value in div sibling child p="variable in second div"
+      </p>
+    </div>
+```
+* zero and empty array evaluates as false and will not render element
+```
+<div data-sly-test="${0}">Test 0 will NOT show the element</div>
+<div data-sly-test="${'   '}">Blank string evaluates to false</div>
+<div data-sly-test="${[]}">Test empty array will NOT show the element</div>
+```
+
+* any other number or array containing some elements will evaluate to true
+```
+<div data-sly-test="${1}">Element will be visible</div>
+<div data-sly-test="${-1}">Element will be visible</div>
+<div data-sly-test="${['']}">Array with some elements - will be visible</div>
+<div data-sly-test="${[0]}">Array with some elements - will be visible</div>
+
+```
