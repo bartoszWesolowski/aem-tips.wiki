@@ -28,9 +28,7 @@
 </div>
 
 ============ Output ============
-<div>
-    Text provided in data-sly-text
-</div>
+
 ```
 
 * If value is empty it will display given tag with no content
