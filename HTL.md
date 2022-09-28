@@ -89,7 +89,21 @@ Without context change the default one is used and text is escaped:
 ============ Output ============
 <div id="foo2" class="bar2"></div>
 ```
-
+* Last attr is always counted - even if it does not use data-sly-attribute directive
+```
+============ Markup ============
+<p data-sly-attribute.title="Title 1" data-sly-attribute.title="${'Title evaluated'}"
+         data-sly-attribute.title="${null}" title="Title plain text">
+============ Output ============
+<p title="Title plain text"></p>
+```
+* Empty attribute with plain value (no HTL expression inside value) will be rendered
+```
+============ Markup ============
+<p class="" data-sly-attribute.id=""></p>
+============ Output ============
+<p class=""></p>
+```
 * I case the last attribute value is empty then no attribute will be rendered
 ```html
 <div lang="${''}"></div>
