@@ -256,3 +256,68 @@ Without context change the default one is used and text is escaped:
 <div data-sly-test="${[0]}">Array with some elements - will be visible</div>
 
 ```
+
+## [data-sly-list](https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md#226-list)
+* Iterates over the content of each item in the attribute value, allowing to control the iteration through the following options:
+  * `begin` - iteration begins at the item located at the specified index; first item of the collection has index 0
+  * `step`  - iteration will only process every step items of the collection, starting with the first one
+  * `end`   - iteration ends at the item located at the specified index (inclusive)
+* If no value present no element will be shown
+* Usage `data-sly-list="${list}"` which is equivalent of `data-sly-list.item="${list}"`
+* Iteration metadata available in object `itemList` or `<variable>List` if named variable used, for example `data-sly-list.element="${list}"` will use `elementList` iteration object with variables:
+  * `index`: zero-based counter (`0..length-1`);
+  * `count`: one-based counter (`1..length`);
+  * `first`: `true` for the first element being iterated;
+  * `middle`: `true` if element being iterated is neither the first nor the last;
+  * `last`: `true` for the last element being iterated;
+  * `odd`: `true` if `count` is odd;
+  * `even`: `true` if `count` is even.
+
+* given list `numbers = [a, b, c, d, e]`
+```
+============ Markup ============
+<ul data-sly-list.number="${numbers}">
+   <li>${number}</li>
+</ul>
+============ Output ============
+<ul>
+   <li>a</li>
+   <li>b</li>
+   ...
+   <li>e</li>
+</ul>
+```
+
+* using begin and end parameters
+```html
+============ Markup ============
+<!--/* Iteration control; start from the beginning, stop after the first 3 elements (index 2) */-->
+<ul data-sly-list.number="${numbers @ begin = 0, end = 2}}">
+   <li>${number}</li>
+</ul>
+============ Output ============
+<ul>
+   <li>a</li>
+   <li>b</li>
+   <li>c</li>
+</ul>
+```
+
+* using begin and end parameters when begin is grater than number of elements
+```html
+============ Markup ============
+<ul data-sly-list.number="${numbers @ begin = 5, end = 10}}">
+   <li>${number}</li>
+</ul>
+============ Output ============
+<ul>
+</ul>
+```
+
+* Iterating over map uses entry key for iteration object
+```
+<dl data-sly-list="${myMap}">
+    <dt>key: ${item}</dt>
+    <dd>value: ${myMap[item]}</dd>
+</dl>
+```
