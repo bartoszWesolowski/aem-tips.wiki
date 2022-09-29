@@ -321,3 +321,47 @@ Without context change the default one is used and text is escaped:
     <dd>value: ${myMap[item]}</dd>
 </dl>
 ```
+
+## data-sly-repeat
+* Works in a same way that data-sly-list but repeats current element not element content (child nodes)
+* given list `numbers = [a, b, c, d, e]`
+```
+============ Markup ============
+<ul>
+   <li data-sly-repeat.number="${numbers}">${number}</li>
+</ul>
+============ Output ============
+<ul>
+   <li>a</li>
+   <li>b</li>
+   ...
+   <li>e</li>
+</ul>
+```
+
+## [data-sly-include](https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md#228-include)
+* Includes the output of a rendering script run with the current context.
+* `<div data-sly-include="template.html"></div>`
+* Only content of the included script is rendered
+```html
+<!--/* template.html: */-->
+<h1>Template html</h1>
+
+============ Markup ============
+<div class="include" data-sly-include="template.html"/></div>
+
+============ Output============
+<h1>Template html</h1>
+
+```
+* Parameters: `appendPath` and `prependPath`: 
+```html
+<div data-sly-include="${'partials' @ appendPath='template.html'}"></div>
+<!--/* will include partials/template.html */-->
+
+<div data-sly-include="${'template.html' @ prependPath='partials'}"></div>
+<!--/* will include partials/template.html */-->
+
+<div data-sly-include="${'components' @ prependPath='partials', appendPath='template.html'}"></div>
+<!--/* will include partials/components/template.html */-->
+```
