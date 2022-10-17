@@ -7,6 +7,48 @@
 * [Full Specyfication](https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md)
 
 # Examples
+
+## Comparison Operators
+* Comparators works similar to JS comparators `==` => `JS ===`, `!=` => `JS !==`
+* `<`, `>`, `<=`, `>=` comparators for numbers supported
+
+### Comparing enums
+```html
+${enumConstant == 'CONSTANT_NAME'}     <!-- Java Enum comparison -->
+```
+
+## Relational Operations (in)
+```html
+${'a' in 'abc'} <!--/* returns true */-->
+${'ab' in 'abc'} <!--/* returns true */-->
+${'bc' in 'abc'} <!--/* returns true */-->
+${'abc' in 'abc'} <!--/* returns true */-->
+${'d' in 'abc'} <!--/* returns false */-->
+
+<!--/*
+  Assuming myArray would be in scope and would have the following content:
+  [100, 200, 300, 400, 500]
+*/-->
+${100 in myArray} <!--/* returns true */-->
+${300 in myArray} <!--/* returns true */-->
+${1 in myArray} <!--/* returns false */-->
+
+<!--/*
+  Assuming logic is a map 
+ {
+        a: true,
+        b: 'two',
+        c: 3
+ }
+*/-->
+
+${'a' in logic} <!--/* returns true */-->
+${'b' in logic} <!--/* returns true */-->
+${'c' in logic} <!--/* returns true */-->
+${'two' in logic} <!--/* returns false */-->
+```
+
+
 ## [data-sly-text](https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md#222-text)
 * Sets the content of current element - element content is replaced with given value.
 * Value required
