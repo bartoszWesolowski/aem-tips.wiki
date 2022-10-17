@@ -47,6 +47,36 @@ ${'b' in logic} <!--/* returns true */-->
 ${'c' in logic} <!--/* returns true */-->
 ${'two' in logic} <!--/* returns false */-->
 ```
+## Comments
+* HTL comment will not be included in the HTML output
+```html
+<!--/* The content of this comment will be removed from the output. */-->
+```
+* HTL expressions inside HTML comments are evaluated, comment content visible in HTML
+<!-- Page title: ${currentPage.title} -->
+
+## Format
+```html
+<!--/* Numbered parameters for injecting variables: */-->
+${'Asset {0}' @ format=properties.assetName}   <!--/* Basically a shortcut of the array notation, useful when it has only one element */-->
+${'Asset {0}' @ format=[properties.assetName]}
+${'Asset {0} out of {1}' @ format=[properties.current, properties.total]}
+${'Asset {0} out of {1}' @ format=[properties.current, properties.total], i18n, locale='de'}
+
+output
+
+Asset Night Sky
+Asset Night Sky
+Asset 3 out of 5
+Bild 3 von 5
+
+assuming that
+
+properties.assetName = 'Night Sky'
+properties.current   = 3
+properties.total     = 5
+formatter 'Asset {0} out of {1}' will be translated to 'Bild {0} von {1}' for the 'de' locale by i18n
+```
 
 
 ## [data-sly-text](https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md#222-text)
